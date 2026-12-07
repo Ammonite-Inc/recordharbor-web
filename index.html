@@ -516,6 +516,44 @@
           >Become an early partner <span aria-hidden="true">→</span></a
         >
       </section>
+
+      <section class="newsletter page-width" aria-labelledby="newsletter-heading">
+        <div class="newsletter-copy">
+          <h2 id="newsletter-heading">Get product updates.</h2>
+          <p>News from Record Harbor as we get ready to open.</p>
+        </div>
+        <form
+          id="newsletter-form"
+          class="newsletter-form"
+          action="https://recordharbor-newsletter.ammonite-intelligence.workers.dev/subscribe"
+          method="post"
+          novalidate
+        >
+          <label for="newsletter-email">Email address</label>
+          <div class="newsletter-row">
+            <input
+              type="email"
+              id="newsletter-email"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              maxlength="254"
+              aria-describedby="newsletter-consent newsletter-status"
+            />
+            <button type="submit" class="btn primary">Subscribe</button>
+          </div>
+          <div class="newsletter-hp" aria-hidden="true">
+            <label for="newsletter-website">Leave this field empty</label>
+            <input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="source" value="recordharbor.net" />
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGktsQ_ZOi2r4zhT" data-theme="auto" data-size="flexible"></div>
+          <p id="newsletter-consent" class="newsletter-consent">We'll email you product updates. Unsubscribe anytime.</p>
+          <!-- TODO: link /privacy once the privacy policy is approved -->
+          <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
 
     <footer class="site-footer page-width">
@@ -529,5 +567,7 @@
         <small>© 2026 Ammonite Intelligence, Inc. Public records remain their publishers’.</small>
       </div>
     </footer>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="/newsletter.js" defer></script>
   </body>
 </html>

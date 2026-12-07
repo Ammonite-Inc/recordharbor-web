@@ -1258,3 +1258,92 @@ h1 em {
   }
 }
 
+/* Newsletter signup (double opt-in). Posts to the recordharbor-newsletter Worker; newsletter.js
+   sends it as JSON and shows the result, and the form still works as a plain POST without JS. */
+.newsletter {
+  margin-top: 40px;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: start;
+}
+.newsletter h2 {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.newsletter-copy p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+.newsletter-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.newsletter-row input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 0.9375rem/1.2 var(--font);
+}
+.newsletter-row input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.newsletter-row input[aria-invalid='true'] {
+  border-color: #e5484d;
+}
+.newsletter-row .btn {
+  cursor: pointer;
+}
+.newsletter-row .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.newsletter-form .cf-turnstile {
+  margin-top: 14px;
+}
+.newsletter-consent {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+}
+.newsletter-status {
+  margin-top: 8px;
+  min-height: 1.4em;
+  font-size: 0.9375rem;
+}
+.newsletter-status[data-state='ok'] {
+  color: var(--accent);
+}
+.newsletter-status[data-state='error'] {
+  color: #e5484d;
+}
+.newsletter-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .newsletter {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+  }
+}
