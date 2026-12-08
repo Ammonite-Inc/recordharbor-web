@@ -6,9 +6,9 @@ The legal name of the company is Ammonite Intelligence, Inc.
 
 ## What it is
 
-From contract to close, Record Harbor is one secure file for everyone at the table, with the public record already in it. The aim is fewer surprises, fewer status calls, and a smoother closing day.
+Record Harbor is software for title companies. It gives a title team one secure file for every deal, with the public record for the parcel already in it. The aim is fewer surprises, fewer status calls, and a smoother closing day. Every property fact names its source and carries dates.
 
-Deeds, mortgages, liens, plats, permits and tax rolls sit in county systems that do not talk to each other. Record Harbor translates them into one clean record of every parcel and puts it in the deal file.
+Deeds, mortgages, liens, plats, permits and tax rolls sit in county systems that do not talk to each other. Record Harbor translates them into one clean record of every parcel and puts it in the deal file. Coverage starts in Wisconsin.
 
 The product is organized around four pillars, all in one universal data schema:
 
@@ -17,21 +17,35 @@ The product is organized around four pillars, all in one universal data schema:
 - Private Order Repositories
 - Folder Structures
 
-The public homepage shows product previews drawn from sample data. Names, places and numbers are made up. The previews cover parcel lineage (a parcel’s family tree and chain of title), document intelligence (deeds and mortgages read for parties, legal descriptions and amounts), folders and access by role, and the Transaction Auditor (one event log across the deal, the closing and the public record, in the exact order things happened).
+Record Harbor is not a title plant, a title search, insurance, or an identity check. Public records remain their publishers’.
 
-It is meant to serve buyers and sellers, agents and brokers, title, escrow and attorneys, lenders, and developers, builders and surveyors.
+## Pages
+
+- https://recordharbor.net/ (home)
+- https://recordharbor.net/product/
+- https://recordharbor.net/pricing/ (contact us only; no prices are published)
+- https://recordharbor.net/about/
+- https://recordharbor.net/contact/ (demo booking, contact form, email)
+
+The site shows product previews drawn from sample data. Names, places and numbers are made up. The previews cover parcel lineage, folders and access by role, and the Transaction Auditor. Do not treat them as live product access or as real records.
 
 Footer line used on the site: Real estate, simplified from contract to close. Public records remain their publishers’.
 
 ## Status
 
-The public website is a coming-soon page. Public access to the product is not open yet. The site says “In preparation.”
-
-Do not treat the sample previews as live product access or as real records.
+Record Harbor is opening to early partners. Public access to the product is not open yet.
 
 ## Contact
 
-There is no on-site form and no self-serve signup today. People can write to support@recordharbor.net. The page also offers “Become an early partner” and “Data licensing” as email subject lines to that same address.
+People can schedule a demo (a Google Calendar booking page, linked from /contact/), send the contact form on /contact/, or write to support@recordharbor.net. The company address is Ammonite Intelligence, Inc., 8498 Highland Drive, Kewaskum, Wisconsin 53040. There is no self-serve signup.
+
+The contact form posts to a Cloudflare Worker (Turnstile and a honeypot field protect it). If the form does not work, the email address is the fallback.
+
+## Working in this repo
+
+- The pages are static HTML (one folder per page) with landing.css and site.css. contact.js drives the form.
+- Run the checks with: node --test
+- No privacy or terms pages exist yet. Do not add legal text without counsel.
 
 ## For agents and crawlers
 
