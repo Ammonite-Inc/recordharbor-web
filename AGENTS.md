@@ -31,7 +31,7 @@ Do not treat the sample previews as live product access or as real records.
 
 ## Contact
 
-There is no on-site form and no self-serve signup today. People can write to support@recordharbor.net. The page also offers “Become an early partner” and “Data licensing” as email subject lines to that same address.
+There is no on-site form and no self-serve signup today. People can write to support@ammoniteintelligence.com. The page also offers “Become an early partner” and “Data licensing” as email subject lines to that same address.
 
 ## For agents and crawlers
 
