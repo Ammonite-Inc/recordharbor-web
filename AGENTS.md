@@ -26,6 +26,8 @@ Record Harbor is not a title plant, a title search, insurance, or an identity ch
 - https://recordharbor.net/pricing/ (contact us only; no prices are published)
 - https://recordharbor.net/about/
 - https://recordharbor.net/contact/ (demo booking, contact form, email)
+- https://recordharbor.net/terms (Terms of Use, published December 8, 2026)
+- https://recordharbor.net/privacy (Privacy Policy, published December 8, 2026)
 
 The site shows product previews drawn from sample data. Names, places and numbers are made up. The previews cover parcel lineage, folders and access by role, and the Transaction Auditor. Do not treat them as live product access or as real records.
 
@@ -45,7 +47,7 @@ The contact form posts to a Cloudflare Worker (Turnstile and a honeypot field pr
 
 - The pages are static HTML (one folder per page) with landing.css and site.css. contact.js drives the form.
 - Run the checks with: node --test
-- No privacy or terms pages exist yet. Do not add legal text without counsel.
+- Terms of Use and the Privacy Policy are published at /terms and /privacy. Do not rewrite that legal text. Do not add other legal text without counsel.
 
 ## For agents and crawlers
 

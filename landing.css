@@ -1258,3 +1258,49 @@ h1 em {
   }
 }
 
+
+/* Legal pages and footer links. */
+.legal-page {
+  max-width: 46rem;
+  padding: 48px 0 24px;
+}
+.legal-page h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.legal-page h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 8px;
+}
+.legal-page h3 {
+  font-size: 1.05rem;
+  margin: 20px 0 8px;
+}
+.legal-page p,
+.legal-page li {
+  line-height: 1.6;
+}
+.legal-page p {
+  margin: 0 0 12px;
+}
+.legal-page ul {
+  margin: 0 0 12px;
+  padding-left: 1.2rem;
+}
+.legal-page a {
+  color: inherit;
+}
+.footer-legal {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.footer-legal a {
+  color: inherit;
+}
+@media (max-width: 900px) {
+  .footer-legal {
+    justify-content: flex-start;
+  }
+}

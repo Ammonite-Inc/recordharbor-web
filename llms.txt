@@ -17,6 +17,8 @@ Do not invent features, coverage counts, customers, pricing, or compliance claim
 - [Pricing](https://recordharbor.net/pricing/): How pricing is set (contact us only) and how to get a quote.
 - [About](https://recordharbor.net/about/): What we do, how we handle records, and who makes it.
 - [Contact and demo](https://recordharbor.net/contact/): Schedule a demo, send a note, or write to support@recordharbor.net.
+- [Terms of Use](https://recordharbor.net/terms): Published terms for the website, dated December 8, 2026.
+- [Privacy Policy](https://recordharbor.net/privacy): Published privacy policy, dated December 8, 2026.
 - [AGENTS.md](https://recordharbor.net/AGENTS.md): A short briefing for agents and crawlers.
 
 ## Optional

@@ -2,12 +2,19 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://recordharbor.net';
 const SLUGS = ['', 'product', 'pricing', 'about', 'contact'];
+const LEGAL = ['terms', 'privacy'];
+// SHA-256 of the pages merged from main (pull request #4). They stay byte-for-byte.
+const LEGAL_SHA256 = {
+  terms: 'bbb2621094b03f2d1af24ce5142066ff9f67bcb9eeb097e5893151b6165becd0',
+  privacy: 'c18f1f20454870524048844c6b1e43cec3cb81326e0e8c9418d6c55f51ea44ce',
+};
 const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
 const CAPTION = 'Product previews with sample data. Names, places and numbers are made up.';
@@ -38,12 +45,10 @@ function visibleText(html) {
     .replace(/\s+/g, ' ');
 }
 
-test('every page exists, plus the 404 page', () => {
+test('every page exists, plus the 404 page and the published legal pages', () => {
   for (const s of SLUGS) assert.ok(fs.existsSync(file(s)), 'missing ' + s);
   assert.ok(fs.existsSync(path.join(ROOT, '404.html')));
-  for (const gone of ['privacy', 'terms']) {
-    assert.ok(!fs.existsSync(path.join(ROOT, gone)), gone + ' page must not exist yet (no draft legal text)');
-  }
+  for (const s of LEGAL) assert.ok(fs.existsSync(file(s)), 'missing published ' + s);
 });
 
 for (const s of SLUGS) {
@@ -81,12 +86,13 @@ for (const s of SLUGS) {
     if (s) assert.ok(g.some((n) => n['@type'] === 'BreadcrumbList'), 'breadcrumb on inner pages');
   });
 
-  test(label + ': footer has the company, mailing address and email', () => {
+  test(label + ': footer has the company, mailing address, email and legal links', () => {
     const footer = html.match(/<footer[\s\S]*<\/footer>/)[0];
     assert.ok(footer.includes('Ammonite Intelligence, Inc.'));
     assert.ok(footer.includes(ADDRESS));
     assert.ok(footer.includes('support@recordharbor.net'));
-    assert.ok(!/privacy|terms/i.test(footer.replace(/Public records remain/g, '')), 'no legal links in the footer');
+    assert.match(footer, /<a href="\/terms">Terms<\/a>/);
+    assert.match(footer, /<a href="\/privacy">Privacy<\/a>/);
   });
 
   test(label + ': copy rules (no dashes, no banned claims, no prices, no customers)', () => {
@@ -104,7 +110,6 @@ for (const s of SLUGS) {
     assert.ok(!/sign from your phone|upload and sign/i.test(text), 'signing is not built');
     assert.ok(!/class="paper/.test(html), 'document-reading preview removed');
     assert.ok(!/\b(appraiser|inspector)s?\b/i.test(text), 'Nov 11 sections stay held');
-    assert.ok(!/href="[^"]*\/(privacy|terms)/.test(html), 'no legal links');
   });
 
   test(label + ': header menu and demo button', () => {
@@ -195,14 +200,29 @@ test('the other pages load no scripts except JSON-LD', () => {
   }
 });
 
-test('sitemap lists exactly the five pages; llms.txt lists them too', () => {
+test('sitemap lists the five pages plus terms and privacy; llms.txt lists them too', () => {
   const sm = read(path.join(ROOT, 'sitemap.xml'));
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, SLUGS.map(urlOf));
+  assert.deepEqual(locs, [...SLUGS.map(urlOf), SITE + '/terms', SITE + '/privacy']);
   const llms = read(path.join(ROOT, 'llms.txt'));
   for (const s of SLUGS) assert.ok(llms.includes('](' + urlOf(s) + ')'), 'llms.txt lists ' + urlOf(s));
+  for (const s of LEGAL) assert.ok(llms.includes('](' + SITE + '/' + s + ')'), 'llms.txt lists ' + s);
   assert.ok(!/coming-soon|no on-site form/i.test(llms + read(path.join(ROOT, 'AGENTS.md'))));
   assert.match(read(path.join(ROOT, 'robots.txt')), /Sitemap: https:\/\/recordharbor\.net\/sitemap\.xml/);
+});
+
+test('terms and privacy stay the published pages', () => {
+  for (const s of LEGAL) {
+    const bytes = fs.readFileSync(file(s));
+    const actual = crypto.createHash('sha256').update(bytes).digest('hex');
+    assert.equal(actual, LEGAL_SHA256[s], s + ' must stay the page merged from main');
+  }
+  const terms = read(file('terms'));
+  assert.match(terms, /Last revised on: December 8, 2026/);
+  assert.match(terms, /governed by the laws of the State of Delaware/);
+  const privacy = read(file('privacy'));
+  assert.match(privacy, /Effective date:<\/strong> December 8, 2026/);
+  assert.match(privacy, /Last updated:<\/strong> December 8, 2026/);
 });
 
 test('internal links and anchors resolve', () => {
@@ -216,6 +236,10 @@ test('internal links and anchors resolve', () => {
         continue;
       }
       const slug = p.replace(/^\/|\/$/g, '');
+      if (LEGAL.includes(slug)) {
+        assert.ok(fs.existsSync(file(slug)), 'legal page ' + p);
+        continue;
+      }
       assert.ok(SLUGS.includes(slug), 'page ' + p + ' linked from ' + (s || 'home'));
       if (frag) assert.ok(ids[slug].has(frag), p + '#' + frag + ' exists');
     }
