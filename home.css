@@ -276,12 +276,16 @@
   margin-top: 12px;
 }
 
-@media (min-width: 900px) {
-  .home .map-frame {
-    height: 46vh;
-    min-height: 320px;
-  }
+.home .map-pin[data-depth='parcel'] .map-layout {
+  grid-template-rows: minmax(0, 0.85fr) minmax(0, 1fr);
+}
 
+.home .map-pin[data-depth='parcel'] .map-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
   .home .map-pin[data-depth='parcel'] .map-layout {
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
     grid-template-rows: minmax(0, 1fr);
@@ -291,8 +295,6 @@
 
   .home .map-pin[data-depth='parcel'] .map-frame {
     grid-area: frame;
-    height: 100%;
-    min-height: 420px;
   }
 
   .home .map-pin[data-depth='parcel'] .map-panel {
@@ -301,8 +303,6 @@
 
   .home .map-pin[data-depth='parcel'] .map-card {
     margin-top: 0;
-    max-height: 68vh;
-    overflow: auto;
   }
 }
 
@@ -446,13 +446,3 @@
   }
 }
 
-@media (max-width: 720px) {
-  .home .map-pin[data-depth='parcel'] .map-layout {
-    grid-template-rows: 190px minmax(0, 1fr);
-  }
-
-  .home .map-pin[data-depth='parcel'] .map-frame {
-    height: 190px;
-    min-height: 190px;
-  }
-}

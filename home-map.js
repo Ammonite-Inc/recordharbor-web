@@ -97,7 +97,10 @@
   }
 
   syncHeader();
-  window.addEventListener('resize', syncHeader);
+  window.addEventListener('resize', function () {
+    syncHeader();
+    onScroll();
+  });
   if (typeof motionQuery.addEventListener === 'function') {
     motionQuery.addEventListener('change', listen);
   }
