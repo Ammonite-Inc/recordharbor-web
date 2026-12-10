@@ -194,10 +194,15 @@ test('contact.js has every message from the copy doc and posts JSON', () => {
 });
 
 test('the other pages load no scripts except JSON-LD', () => {
-  for (const s of ['', 'product', 'pricing', 'about']) {
+  for (const s of ['product', 'pricing', 'about']) {
     const scripts = [...pages[s].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
-    assert.deepEqual(scripts, ['<script type="application/ld+json">'], s || 'home');
+    assert.deepEqual(scripts, ['<script type="application/ld+json">'], s);
   }
+  const homeScripts = [...pages[''].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  assert.deepEqual(homeScripts, [
+    '<script type="application/ld+json">',
+    '<script src="/home-map.js">',
+  ]);
 });
 
 test('sitemap lists the five pages plus terms and privacy; llms.txt lists them too', () => {
