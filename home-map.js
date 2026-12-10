@@ -7,14 +7,12 @@
   var pin = section.querySelector('.map-pin');
   var svg = section.querySelector('.map-svg');
   var heroLinks = section.querySelectorAll('.hero-copy a');
-  var buttons = Array.prototype.slice.call(section.querySelectorAll('.map-controls button'));
   var captions = Array.prototype.slice.call(section.querySelectorAll('.map-captions li'));
-  var stages = buttons.map(function (button, index) {
+  var stages = captions.map(function (caption) {
     return {
-      button: button,
-      caption: captions[index],
-      depth: button.getAttribute('data-depth'),
-      box: button.getAttribute('data-box').split(/\s+/).map(Number),
+      caption: caption,
+      depth: caption.getAttribute('data-depth'),
+      box: caption.getAttribute('data-box').split(/\s+/).map(Number),
     };
   });
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,9 +26,7 @@
 
   function setStage(index) {
     stages.forEach(function (stage, stageIndex) {
-      var selected = stageIndex === index;
-      stage.button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-      if (stage.caption) stage.caption.classList.toggle('is-current', selected);
+      stage.caption.classList.toggle('is-current', stageIndex === index);
     });
     pin.setAttribute('data-depth', stages[index].depth);
     svg.setAttribute('data-depth', stages[index].depth);
@@ -52,14 +48,22 @@
 
   function renderProgress(progress) {
     var last = stages.length - 1;
-    var scaled = Math.min(Math.max(progress, 0), 1) * last;
-    var index = scaled >= last ? last - 1 : Math.floor(scaled);
-    var amount = scaled >= last ? 1 : smooth(scaled - index);
-    var box = scaled >= last ? stages[last].box : mix(stages[index].box, stages[index + 1].box, amount);
-    var depthIndex = scaled >= last ? last : amount > 0.58 ? index + 1 : index;
+    var clamped = Math.min(Math.max(progress, 0), 1);
+    var box;
+    var depthIndex;
+    if (motionQuery.matches) {
+      depthIndex = Math.round(clamped * last);
+      box = stages[depthIndex].box;
+    } else {
+      var scaled = clamped * last;
+      var index = scaled >= last ? last - 1 : Math.floor(scaled);
+      var amount = scaled >= last ? 1 : smooth(scaled - index);
+      box = scaled >= last ? stages[last].box : mix(stages[index].box, stages[index + 1].box, amount);
+      depthIndex = scaled >= last ? last : amount > 0.58 ? index + 1 : index;
+    }
     applyBox(box);
     setStage(depthIndex);
-    var zooming = progress > 0.05;
+    var zooming = clamped > 0.05;
     pin.classList.toggle('is-zooming', zooming);
     Array.prototype.forEach.call(heroLinks, function (link) {
       if (zooming) link.setAttribute('tabindex', '-1');
@@ -82,41 +86,15 @@
     });
   }
 
-  function showStep(index) {
-    applyBox(stages[index].box);
-    setStage(index);
-    pin.classList.remove('is-zooming');
-    Array.prototype.forEach.call(heroLinks, function (link) {
-      link.removeAttribute('tabindex');
-    });
-  }
-
-  function jumpTo(index) {
-    if (motionQuery.matches) {
-      showStep(index);
-      return;
-    }
-    var scrollable = section.offsetHeight - window.innerHeight;
-    var top = window.scrollY + section.getBoundingClientRect().top + scrollable * (index / (stages.length - 1));
-    window.scrollTo({ top: top, behavior: 'auto' });
-    renderProgress(index / (stages.length - 1));
-  }
+  var listening = false;
 
   function listen() {
-    if (motionQuery.matches) {
-      window.removeEventListener('scroll', onScroll);
-      showStep(0);
-      return;
+    if (!listening) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      listening = true;
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
-
-  buttons.forEach(function (button, index) {
-    button.addEventListener('click', function () {
-      jumpTo(index);
-    });
-  });
 
   syncHeader();
   window.addEventListener('resize', syncHeader);

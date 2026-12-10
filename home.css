@@ -24,7 +24,13 @@
 }
 
 .home .hero-copy {
-  max-width: 40rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home .hero-copy .kicker {
+  justify-content: center;
 }
 
 .home .hero-copy h1 {
@@ -36,15 +42,18 @@
 
 .home .hero-copy .lede {
   max-width: 38rem;
+  margin-inline: auto;
   font-size: 1.125rem;
 }
 
 .home .hero-copy .actions {
+  justify-content: center;
   margin-top: 18px;
 }
 
 .home .hero-copy .status {
-  margin-top: 16px;
+  width: fit-content;
+  margin: 16px auto 0;
 }
 
 .home .map-layout {
@@ -56,8 +65,7 @@
 
 .home .map-frame,
 .home .map-panel,
-.home .map-card,
-.home .map-controls {
+.home .map-card {
   min-width: 0;
   max-width: 100%;
 }
@@ -66,12 +74,9 @@
   position: relative;
   height: 52vh;
   min-height: 240px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
-    var(--bg-elevated);
+  overflow: visible;
+  background: none;
+  border: 0;
 }
 
 .home .map-svg {
@@ -83,8 +88,8 @@
 }
 
 .home .map-state {
-  fill: color-mix(in srgb, var(--text) 5%, transparent);
-  stroke: color-mix(in srgb, var(--text) 78%, transparent);
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 82%, transparent);
   stroke-width: 1.35;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -102,7 +107,7 @@
 .home .map-svg[data-depth='county'] .map-state-wi,
 .home .map-svg[data-depth='city'] .map-state-wi,
 .home .map-svg[data-depth='parcel'] .map-state-wi {
-  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  fill: none;
   stroke: var(--accent);
 }
 
@@ -129,14 +134,18 @@
 }
 
 .home .map-dane-shape {
-  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  fill: none;
   stroke: var(--accent);
   stroke-width: 1.8;
   vector-effect: non-scaling-stroke;
 }
 
+.home .map-svg[data-depth='county'] .map-dane-shape {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 .home .map-city-shape {
-  fill: color-mix(in srgb, var(--text) 6%, transparent);
+  fill: none;
   stroke: var(--text);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
@@ -155,46 +164,13 @@
   stroke-width: 2.4;
 }
 
-.home .map-controls {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
-.home .map-controls button {
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  color: var(--text-muted);
-  font: 500 0.875rem/1 var(--font);
-  cursor: pointer;
-}
-
-.home .map-controls button[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.home .map-controls button:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.home .map-controls button[aria-pressed='true']:hover {
-  color: var(--on-accent);
-}
-
 .home .map-captions {
   list-style: none;
   margin: 12px 0 0;
   padding: 0;
   display: grid;
   gap: 18px;
+  text-align: center;
 }
 
 .home .map-captions h2 {
@@ -208,7 +184,7 @@
 }
 
 .home .map-captions p {
-  margin: 0;
+  margin: 0 auto;
   max-width: 42rem;
   color: var(--text);
   font-size: 1.0625rem;
@@ -300,7 +276,7 @@
   margin-top: 12px;
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) {
   .home .map-frame {
     height: 46vh;
     min-height: 320px;
@@ -308,10 +284,8 @@
 
   .home .map-pin[data-depth='parcel'] .map-layout {
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'frame panel'
-      'controls controls';
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'frame panel';
     align-items: stretch;
   }
 
@@ -319,10 +293,6 @@
     grid-area: frame;
     height: 100%;
     min-height: 420px;
-  }
-
-  .home .map-pin[data-depth='parcel'] .map-controls {
-    grid-area: controls;
   }
 
   .home .map-pin[data-depth='parcel'] .map-panel {
@@ -336,82 +306,74 @@
   }
 }
 
+.home .map-story {
+  height: 520svh;
+}
+
+.home .map-pin {
+  position: sticky;
+  top: var(--header-h, 4.75rem);
+  z-index: 2;
+  height: calc(100svh - var(--header-h, 4.75rem));
+  box-sizing: border-box;
+}
+
+.home .map-layout {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.home .map-panel {
+  min-height: 0;
+  overflow: auto;
+}
+
+.home .map-frame {
+  height: auto;
+  min-height: 0;
+}
+
+.home .map-captions {
+  display: block;
+  margin-top: 8px;
+}
+
+.home .map-captions li:not(.is-current) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.home .map-card {
+  display: none;
+}
+
+.home .map-pin[data-depth='parcel'] .map-card {
+  display: block;
+}
+
+.home .map-pin.is-zooming .hero-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .home .map-story {
-    height: 520svh;
-  }
-
-  .home .map-pin {
-    position: sticky;
-    top: var(--header-h, 4.75rem);
-    z-index: 2;
-    height: calc(100svh - var(--header-h, 4.75rem));
-    box-sizing: border-box;
-  }
-
-  .home .map-layout {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    overflow: hidden;
-  }
-
-  .home .map-panel {
-    overflow: auto;
-  }
-
-  .home .map-frame {
-    height: auto;
-    min-height: 0;
-  }
-
-  .home .map-panel {
-    min-height: 0;
-  }
-
-  .home .map-captions {
-    display: block;
-    margin-top: 8px;
-  }
-
-  .home .map-captions li:not(.is-current) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .home .map-card {
-    display: none;
-  }
-
-  .home .map-pin[data-depth='parcel'] .map-card {
-    display: block;
-  }
-
-  .home .map-pin.is-zooming .hero-copy {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: none;
-  }
-
-  .home .hero-copy {
-    max-height: 28rem;
-    transition: max-height 0.45s ease, opacity 0.3s ease;
-  }
-
   .home .map-counties,
   .home .map-dane,
   .home .map-city,
@@ -428,10 +390,8 @@
 
 @media (max-width: 720px) {
   .home .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     padding-top: 10px;
     padding-bottom: 8px;
   }
@@ -441,22 +401,12 @@
   }
 
   .home .site-nav-wrap {
-    display: contents;
+    width: 100%;
   }
 
   .home .site-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
     flex-wrap: nowrap;
     overflow-x: auto;
-  }
-
-  .home .site-nav-wrap .btn {
-    grid-column: 2;
-    grid-row: 1;
-    width: auto;
-    justify-self: end;
-    padding: 10px 12px;
   }
 
   .home .wordmark {
@@ -468,14 +418,8 @@
   }
 
   .home .wordmark small {
-    max-width: 16ch;
-    white-space: normal;
+    max-width: none;
     font-size: 0.75rem;
-  }
-
-  .home .site-nav-wrap .btn {
-    align-self: start;
-    margin-top: 2px;
   }
 
   .home .heron {
@@ -491,11 +435,6 @@
     font-size: 1rem;
   }
 
-  .home .map-frame {
-    min-height: 200px;
-    height: 36vh;
-  }
-
   .home .map-captions p {
     font-size: 1rem;
   }
@@ -507,28 +446,13 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+@media (max-width: 720px) {
   .home .map-pin[data-depth='parcel'] .map-layout {
-    grid-template-rows: 190px auto minmax(0, 1fr);
+    grid-template-rows: 190px minmax(0, 1fr);
   }
 
   .home .map-pin[data-depth='parcel'] .map-frame {
     height: 190px;
     min-height: 190px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home .map-story {
-    height: auto;
-  }
-
-  .home .map-pin {
-    position: static;
-    height: auto;
-  }
-
-  .home .map-card {
-    display: block;
   }
 }

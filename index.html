@@ -170,7 +170,6 @@
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
         </nav>
-        <a class="btn primary" href="/contact/#demo">Schedule a demo</a>
       </div>
     </header>
 
@@ -221,33 +220,26 @@
 </svg>
 
             </div>
-            <div class="map-controls" role="group" aria-label="Map stages">
-              <button type="button" data-depth="us" data-box="0 0 1000000 640000" aria-pressed="true">United States</button>
-              <button type="button" data-depth="wi" data-box="507736 83077 171575 107234">Wisconsin</button>
-              <button type="button" data-depth="county" data-box="593326 163259 18919 11825">Dane County</button>
-              <button type="button" data-depth="city" data-box="599643 166735 6853 4283">Madison</button>
-              <button type="button" data-depth="parcel" data-box="602089 169293 186 116">Sample parcel</button>
-            </div>
             <div class="map-panel">
               <ol class="map-captions">
-                <li class="is-current">
+                <li class="is-current" data-depth="us" data-box="0 0 1000000 640000">
                   <h2>United States</h2>
                   <p class="map-context">Starting context.</p>
                   <p>Deeds, mortgages, liens, plats, permits and tax rolls sit in county systems that do not talk to each other.</p>
                 </li>
-                <li>
+                <li data-depth="wi" data-box="507736 83077 171575 107234">
                   <h2>Wisconsin</h2>
                   <p>Coverage starts in Wisconsin. Tell us the counties you close in, and we will show you what we hold there today.</p>
                 </li>
-                <li>
+                <li data-depth="county" data-box="593326 163259 18919 11825">
                   <h2>Dane County</h2>
                   <p>Each fact names the recorded document and the dates behind it, so curative work shows up on day one.</p>
                 </li>
-                <li>
+                <li data-depth="city" data-box="599643 166735 6853 4283">
                   <h2>Madison</h2>
                   <p>Record Harbor translates them into one clean record of every parcel and puts it in the deal file.</p>
                 </li>
-                <li>
+                <li data-depth="parcel" data-box="602089 169293 186 116">
                   <h2>Sample parcel</h2>
                   <p>The unreleased mortgage, the old lien, the line that moved: you see it at contract, not at the closing table.</p>
                 </li>
