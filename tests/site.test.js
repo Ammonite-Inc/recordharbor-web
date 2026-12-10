@@ -10,10 +10,10 @@ const ROOT = path.join(__dirname, '..');
 const SITE = 'https://recordharbor.net';
 const SLUGS = ['', 'product', 'pricing', 'about', 'contact'];
 const LEGAL = ['terms', 'privacy'];
-// SHA-256 of the pages merged from main (pull request #4). They stay byte-for-byte.
+// SHA-256 of the pages on main (pull request #4, with the support address updated in #5). They stay byte-for-byte.
 const LEGAL_SHA256 = {
-  terms: 'bbb2621094b03f2d1af24ce5142066ff9f67bcb9eeb097e5893151b6165becd0',
-  privacy: 'c18f1f20454870524048844c6b1e43cec3cb81326e0e8c9418d6c55f51ea44ce',
+  terms: '3277c38b5b3211b2e137a8e870cd00a35b28344e9dc38d095507eff51d79c265',
+  privacy: '2d92537eb996c9193a72948702b845171b523c1a022acdd8b49696f61b2f31af',
 };
 const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
@@ -90,7 +90,7 @@ for (const s of SLUGS) {
     const footer = html.match(/<footer[\s\S]*<\/footer>/)[0];
     assert.ok(footer.includes('Ammonite Intelligence, Inc.'));
     assert.ok(footer.includes(ADDRESS));
-    assert.ok(footer.includes('support@recordharbor.net'));
+    assert.ok(footer.includes('support@ammoniteintelligence.com'));
     assert.match(footer, /<a href="\/terms">Terms<\/a>/);
     assert.match(footer, /<a href="\/privacy">Privacy<\/a>/);
   });
@@ -169,7 +169,7 @@ test('contact: booking link, form fields, honeypot, Turnstile, no secrets', () =
   assert.match(html, /class="cf-turnstile" data-sitekey="0x[A-Za-z0-9_-]+"/);
   assert.match(html, /data-endpoint="https:\/\/[^"]+\/contact"/);
   assert.match(html, /<form id="contact-form"[^>]*\bhidden\b/, 'form is hidden until JS runs');
-  assert.match(html, /<noscript>[\s\S]*support@recordharbor\.net/);
+  assert.match(html, /<noscript>[\s\S]*support@ammoniteintelligence\.com/);
   assert.ok(html.includes('maxlength="2000"'));
   assert.ok(!/secret|api[_-]?key|AKIA/i.test(html + read(path.join(ROOT, 'contact.js'))), 'no secrets');
   const scripts = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
@@ -186,7 +186,7 @@ test('contact.js has every message from the copy doc and posts JSON', () => {
     'Too many messages from this connection. Please wait a minute and try again, or email us at',
     'Sorry, we could not send your message. Please email us at',
   ]) assert.ok(js.includes(m), m);
-  assert.ok(js.includes('support@recordharbor.net'));
+  assert.ok(js.includes('support@ammoniteintelligence.com'));
   assert.ok(js.includes("'Content-Type': 'application/json'"));
   assert.ok(!/console\./.test(js), 'does not log what people type');
   new Function(js); // parses

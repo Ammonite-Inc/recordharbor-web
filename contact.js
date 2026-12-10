@@ -7,7 +7,7 @@
   if (!form) return;
   form.hidden = false;
 
-  var EMAIL = 'support@recordharbor.net';
+  var EMAIL = 'support@ammoniteintelligence.com';
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
   var MSG = {

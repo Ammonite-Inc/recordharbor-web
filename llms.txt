@@ -2,7 +2,7 @@
 
 > Software for title companies. One secure file for every deal, with the public record already in it. Every property fact names its source. Opening to early partners; public access is not open yet.
 
-Record Harbor is a product of Ammonite Intelligence, Inc. (8498 Highland Drive, Kewaskum, Wisconsin 53040). There is no self-serve signup. To see it, schedule a demo at https://recordharbor.net/contact/#demo, use the contact form, or write to support@recordharbor.net.
+Record Harbor is a product of Ammonite Intelligence, Inc. (8498 Highland Drive, Kewaskum, Wisconsin 53040). There is no self-serve signup. To see it, schedule a demo at https://recordharbor.net/contact/#demo, use the contact form, or write to support@ammoniteintelligence.com.
 
 The four pillars, in one universal data schema, are Secure Document Intelligence, Public Records Access, Private Order Repositories, and Folder Structures. Product previews on the site use sample data only: names, places and numbers are made up. Coverage starts in Wisconsin.
 
@@ -16,11 +16,11 @@ Do not invent features, coverage counts, customers, pricing, or compliance claim
 - [Product](https://recordharbor.net/product/): The four pillars, parcel lineage, folders and access by role, parcel alerts and the Transaction Auditor, with sample-data previews.
 - [Pricing](https://recordharbor.net/pricing/): How pricing is set (contact us only) and how to get a quote.
 - [About](https://recordharbor.net/about/): What we do, how we handle records, and who makes it.
-- [Contact and demo](https://recordharbor.net/contact/): Schedule a demo, send a note, or write to support@recordharbor.net.
+- [Contact and demo](https://recordharbor.net/contact/): Schedule a demo, send a note, or write to support@ammoniteintelligence.com.
 - [Terms of Use](https://recordharbor.net/terms): Published terms for the website, dated December 8, 2026.
 - [Privacy Policy](https://recordharbor.net/privacy): Published privacy policy, dated December 8, 2026.
 - [AGENTS.md](https://recordharbor.net/AGENTS.md): A short briefing for agents and crawlers.
 
 ## Optional
 
-- [Email](mailto:support@recordharbor.net): Questions, early partner interest or data licensing.
+- [Email](mailto:support@ammoniteintelligence.com): Questions, early partner interest or data licensing.

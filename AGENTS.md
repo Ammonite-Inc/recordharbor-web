@@ -39,7 +39,7 @@ Record Harbor is opening to early partners. Public access to the product is not 
 
 ## Contact
 
-People can schedule a demo (a Google Calendar booking page, linked from /contact/), send the contact form on /contact/, or write to support@recordharbor.net. The company address is Ammonite Intelligence, Inc., 8498 Highland Drive, Kewaskum, Wisconsin 53040. There is no self-serve signup.
+People can schedule a demo (a Google Calendar booking page, linked from /contact/), send the contact form on /contact/, or write to support@ammoniteintelligence.com. The company address is Ammonite Intelligence, Inc., 8498 Highland Drive, Kewaskum, Wisconsin 53040. There is no self-serve signup.
 
 The contact form posts to a Cloudflare Worker (Turnstile and a honeypot field protect it). If the form does not work, the email address is the fallback.
 
