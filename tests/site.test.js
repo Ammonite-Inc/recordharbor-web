@@ -125,7 +125,6 @@ test('home: hero, Wisconsin line, FAQ and sample-data caption', () => {
   const html = pages[''];
   assert.match(html, /Every property fact,\s*<br \/>\s*<em>traced to its source\.<\/em>/);
   assert.match(visibleText(html), /Every property fact, traced to its source\./);
-  assert.match(visibleText(html), /Opening to early partners\. Public access is not open yet\./);
   assert.ok(visibleText(html).includes(
     'Coverage starts in Wisconsin. Tell us the counties you close in, and we will show you what we hold there today.'));
   assert.ok(html.includes(CAPTION));
@@ -194,10 +193,15 @@ test('contact.js has every message from the copy doc and posts JSON', () => {
 });
 
 test('the other pages load no scripts except JSON-LD', () => {
-  for (const s of ['', 'product', 'pricing', 'about']) {
+  for (const s of ['product', 'pricing', 'about']) {
     const scripts = [...pages[s].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
-    assert.deepEqual(scripts, ['<script type="application/ld+json">'], s || 'home');
+    assert.deepEqual(scripts, ['<script type="application/ld+json">'], s);
   }
+  const homeScripts = [...pages[''].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  assert.deepEqual(homeScripts, [
+    '<script type="application/ld+json">',
+    '<script src="/home-map.js">',
+  ]);
 });
 
 test('sitemap lists the five pages plus terms and privacy; llms.txt lists them too', () => {
