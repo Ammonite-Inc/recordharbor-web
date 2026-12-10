@@ -4,11 +4,33 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  padding-top: 14px;
-  padding-bottom: 14px;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 14px max(16px, calc((100% - 1120px) / 2));
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(28 145 130 / 24%), transparent 70%),
+    var(--landscape);
+  background-attachment: fixed;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .home .site-header {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgb(15 118 110 / 10%), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+}
+
+:root[data-theme='light'] .home .site-header {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(15 118 110 / 10%), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 .home .map-story {
@@ -44,16 +66,6 @@
   max-width: 38rem;
   margin-inline: auto;
   font-size: 1.125rem;
-}
-
-.home .hero-copy .actions {
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.home .hero-copy .status {
-  width: fit-content;
-  margin: 16px auto 0;
 }
 
 .home .map-layout {

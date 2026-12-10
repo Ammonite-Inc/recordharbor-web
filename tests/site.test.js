@@ -125,7 +125,6 @@ test('home: hero, Wisconsin line, FAQ and sample-data caption', () => {
   const html = pages[''];
   assert.match(html, /Every property fact,\s*<br \/>\s*<em>traced to its source\.<\/em>/);
   assert.match(visibleText(html), /Every property fact, traced to its source\./);
-  assert.match(visibleText(html), /Opening to early partners\. Public access is not open yet\./);
   assert.ok(visibleText(html).includes(
     'Coverage starts in Wisconsin. Tell us the counties you close in, and we will show you what we hold there today.'));
   assert.ok(html.includes(CAPTION));
