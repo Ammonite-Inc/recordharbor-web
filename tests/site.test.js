@@ -19,6 +19,22 @@ const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
 const CAPTION = 'Product previews with sample data. Names, places and numbers are made up.';
 
+// Google Tag Manager (GTM-TDPMSK5F), installed right after <head> on every page.
+const GTM_SNIPPET =
+  '    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDPMSK5F"></script>\n' +
+  '    <script>\n' +
+  '      window.dataLayer = window.dataLayer || [];\n' +
+  '      function gtag(){dataLayer.push(arguments);}\n' +
+  "      gtag('js', new Date());\n" +
+  '    </script>\n';
+function withoutGtm(html) {
+  return html.split(GTM_SNIPPET).join('');
+}
+function assertGtmOnce(html, label) {
+  assert.equal(html.split(GTM_SNIPPET).length - 1, 1, label + ': GTM snippet exactly once');
+  assert.ok(html.startsWith('<!doctype html>\n<html lang="en">\n  <head>\n' + GTM_SNIPPET), label + ': GTM right after <head>');
+}
+
 const file = (slug) => path.join(ROOT, slug, 'index.html');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const urlOf = (slug) => SITE + '/' + (slug ? slug + '/' : '');
@@ -172,8 +188,9 @@ test('contact: booking link, form fields, honeypot, Turnstile, no secrets', () =
   assert.match(html, /<noscript>[\s\S]*support@ammoniteintelligence\.com/);
   assert.ok(html.includes('maxlength="2000"'));
   assert.ok(!/secret|api[_-]?key|AKIA/i.test(html + read(path.join(ROOT, 'contact.js'))), 'no secrets');
-  const scripts = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  const scripts = [...withoutGtm(html).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
   assert.equal(scripts.length, 3, 'JSON-LD, Turnstile, contact.js');
+  assertGtmOnce(html, 'contact');
 });
 
 test('contact.js has every message from the copy doc and posts JSON', () => {
@@ -192,12 +209,13 @@ test('contact.js has every message from the copy doc and posts JSON', () => {
   new Function(js); // parses
 });
 
-test('the other pages load no scripts except JSON-LD', () => {
+test('the other pages load no scripts except JSON-LD and Google Tag Manager', () => {
   for (const s of ['product', 'pricing', 'about']) {
-    const scripts = [...pages[s].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+    const scripts = [...withoutGtm(pages[s]).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
     assert.deepEqual(scripts, ['<script type="application/ld+json">'], s);
+    assertGtmOnce(pages[s], s);
   }
-  const homeScripts = [...pages[''].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  const homeScripts = [...withoutGtm(pages['']).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
   assert.deepEqual(homeScripts, [
     '<script type="application/ld+json">',
     '<script src="/home-map.js">',
@@ -217,7 +235,8 @@ test('sitemap lists the five pages plus terms and privacy; llms.txt lists them t
 
 test('terms and privacy stay the published pages', () => {
   for (const s of LEGAL) {
-    const bytes = fs.readFileSync(file(s));
+    // The Google Tag Manager snippet in <head> is the only allowed change; the legal text stays byte-for-byte.
+    const bytes = Buffer.from(withoutGtm(fs.readFileSync(file(s), 'utf8')), 'utf8');
     const actual = crypto.createHash('sha256').update(bytes).digest('hex');
     assert.equal(actual, LEGAL_SHA256[s], s + ' must stay the page merged from main');
   }
@@ -249,4 +268,9 @@ test('internal links and anchors resolve', () => {
     }
     for (const m of pages[s].matchAll(/src="(\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(ROOT, m[1])), m[1]);
   }
+});
+
+test('every shipped page loads Google Tag Manager GTM-TDPMSK5F exactly once, right after <head>', () => {
+  const all = [...SLUGS.map(file), path.join(ROOT, '404.html'), ...LEGAL.map(file)];
+  for (const p of all) assertGtmOnce(read(p), path.relative(ROOT, p));
 });
