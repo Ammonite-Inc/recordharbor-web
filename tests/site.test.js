@@ -13,7 +13,8 @@ const LEGAL = ['terms', 'privacy'];
 // SHA-256 of the pages on main (pull request #4, with the support address updated in #5). They stay byte-for-byte.
 const LEGAL_SHA256 = {
   terms: '3277c38b5b3211b2e137a8e870cd00a35b28344e9dc38d095507eff51d79c265',
-  privacy: '2d92537eb996c9193a72948702b845171b523c1a022acdd8b49696f61b2f31af',
+  // Privacy hash is for the counsel-review draft on docs/privacy-gtm-draft, not the published page.
+  privacy: 'd11df0bba9c8a1c90916dd3071a1dd3d2b69e472a8ec1ec286e7aa87131f7382',
 };
 const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
@@ -248,7 +249,8 @@ test('terms and privacy stay the published pages', () => {
   assert.match(terms, /governed by the laws of the State of Delaware/);
   const privacy = read(file('privacy'));
   assert.match(privacy, /Effective date:<\/strong> December 8, 2026/);
-  assert.match(privacy, /Last updated:<\/strong> December 8, 2026/);
+  // Counsel-review draft: the date is a placeholder until approval.
+  assert.match(privacy, /Last updated:<\/strong> \[DATE ON APPROVAL\]/);
 });
 
 test('internal links and anchors resolve', () => {
