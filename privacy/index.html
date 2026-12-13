@@ -2,12 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDPMSK5F"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <script src="/consent.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy — Record Harbor</title>
     <meta name="description" content="Privacy Policy for Record Harbor, a product of Ammonite Intelligence, Inc." />
@@ -51,7 +46,7 @@
     <main id="main" class="legal-page page-width">
       <h1>RecordHarbor Privacy Policy</h1>
       <p><strong>Effective date:</strong> December 8, 2026</p>
-      <p><strong>Last updated:</strong> December 8, 2026</p>
+      <p><strong>Last updated:</strong> December 13, 2026</p>
       <h2>Introduction</h2>
       <p>RecordHarbor is a property-records product of <strong>Ammonite Intelligence, Inc.</strong>, a Delaware corporation (&quot;<strong>Ammonite</strong>,&quot; &quot;<strong>we</strong>,&quot; &quot;<strong>us</strong>,&quot; or &quot;<strong>our</strong>&quot;). This Privacy Policy explains what personal information we collect, how we use and share it, and the choices you have.</p>
       <p>This Privacy Policy applies to our website at <strong>recordharbor.net</strong> (the &quot;<strong>Website</strong>&quot;), the RecordHarbor application at <strong>app.recordharbor.net</strong> (the &quot;<strong>App</strong>&quot;), and the related services we offer through them (together, the &quot;<strong>Service</strong>&quot;). It should be read together with the <strong>RecordHarbor Website Terms of Use</strong> (the &quot;<strong>Terms of Use</strong>&quot;).</p>
@@ -69,9 +64,14 @@
       <li><strong>Name removal requests:</strong> the information you give us when you ask us to withhold a name (Section 7).</li>
       </ul>
       <h3>1.2 Information collected automatically</h3>
-      <p>When you use the Service, we and our service providers collect standard technical information, such as your IP address, browser type, and the time of your request. We use this information to keep you signed in, remember your settings, and protect the Service. We do not use advertising cookies, cross-site tracking, or third-party analytics.</p>
+      <p>When you use the Service, we and our service providers collect standard technical information, such as your IP address, browser type, and the time of your request. We use this information to keep you signed in, remember your settings, and protect the Service. We do not use advertising cookies.</p>
+      <p><strong>Analytics and your cookie choice.</strong> The Website uses Google Tag Manager (container GTM-TDPMSK5F) to load Google Analytics and related analytics and measurement tags. These are Google services. They may set cookies in your browser and collect usage data, such as the pages you view, your device and browser information, your approximate location based on your IP address, and the site that referred you.</p>
+      <p>Google Tag Manager does not load until you click Accept on the cookie banner. If you click Decline, Google Tag Manager and Google Analytics do not load on the Website. We save your choice in your browser&#x27;s local storage under the name rh_consent, with the value accepted or declined. We do not use a cookie to save it. You can change your choice at any time with the Cookie settings link in the site footer or with the button below. If you change your choice to Decline, we stop loading these tags and try to remove the Google Analytics cookies that this site set.</p>
+      <p><button type="button" class="rh-consent-btn" data-consent-open hidden>Change cookie settings</button></p>
+      <p>Google Signals and ads personalization are turned off for Google Analytics on the Website. Google Analytics keeps event-level data for 2 months under its data retention setting. Google describes that setting at <a href="https://support.google.com/analytics/answer/7667196">https://support.google.com/analytics/answer/7667196</a>.</p>
+      <p>Google explains how it uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>. You can opt out of Google Analytics with the Google Analytics Opt-out Browser Add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a>.</p>
       <p>Some parts of the Service load content from other companies, such as map, address search, and font services. Those companies receive your IP address and the request, and their own privacy policies apply.</p>
-      <p><strong>Do Not Track.</strong> We do not track users over time or across other websites, and we do not respond differently to &quot;Do Not Track&quot; signals.</p>
+      <p><strong>Do Not Track.</strong> We do not respond differently to &quot;Do Not Track&quot; signals. If you accept analytics, Google Analytics may record your visits over time.</p>
       <h2>2. How We Use Information</h2>
       <p>We use personal information to:</p>
       <ul>
@@ -97,6 +97,7 @@
       <p>We share personal information only:</p>
       <ul>
       <li><strong>with service providers</strong> that help us run the Service, such as hosting, sign-in, email delivery, payment processing, and bot protection, and only so they can provide those services to us;</li>
+      <li><strong>with Google,</strong> when you accept the cookie banner, through Google Tag Manager and Google Analytics, as described in Section 1.2;</li>
       <li><strong>within your organization,</strong> with the people whose role allows them to see it;</li>
       <li><strong>for legal reasons,</strong> when we believe in good faith it is needed to comply with the law, enforce our Terms of Use, protect the Service, or protect the rights and safety of others;</li>
       <li><strong>in a business transfer,</strong> such as a merger or sale of assets; and</li>
@@ -151,6 +152,7 @@
         <nav class="footer-legal" aria-label="Legal">
           <a href="/terms">Terms</a>
           <a href="/privacy">Privacy</a>
+          <button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>
         </nav>
         <small>© 2026 Ammonite Intelligence, Inc. Public records remain their publishers’.</small>
       </div>
