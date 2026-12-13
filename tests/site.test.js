@@ -19,7 +19,7 @@ const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
 const CAPTION = 'Product previews with sample data. Names, places and numbers are made up.';
 
-// Google Tag Manager (GTM-TDPMSK5F), installed right after <head> on every page.
+// Google Tag Manager (GTM-TDPMSK5F), installed right after the charset meta on every page.
 const GTM_SNIPPET =
   '    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDPMSK5F"></script>\n' +
   '    <script>\n' +
@@ -32,7 +32,10 @@ function withoutGtm(html) {
 }
 function assertGtmOnce(html, label) {
   assert.equal(html.split(GTM_SNIPPET).length - 1, 1, label + ': GTM snippet exactly once');
-  assert.ok(html.startsWith('<!doctype html>\n<html lang="en">\n  <head>\n' + GTM_SNIPPET), label + ': GTM right after <head>');
+  assert.ok(
+    html.startsWith('<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n' + GTM_SNIPPET),
+    label + ': GTM right after the charset meta',
+  );
 }
 
 const file = (slug) => path.join(ROOT, slug, 'index.html');
@@ -270,7 +273,7 @@ test('internal links and anchors resolve', () => {
   }
 });
 
-test('every shipped page loads Google Tag Manager GTM-TDPMSK5F exactly once, right after <head>', () => {
+test('every shipped page loads Google Tag Manager GTM-TDPMSK5F exactly once, right after the charset meta', () => {
   const all = [...SLUGS.map(file), path.join(ROOT, '404.html'), ...LEGAL.map(file)];
   for (const p of all) assertGtmOnce(read(p), path.relative(ROOT, p));
 });
