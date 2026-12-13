@@ -13,11 +13,28 @@ const LEGAL = ['terms', 'privacy'];
 // SHA-256 of the pages on main (pull request #4, with the support address updated in #5). They stay byte-for-byte.
 const LEGAL_SHA256 = {
   terms: '3277c38b5b3211b2e137a8e870cd00a35b28344e9dc38d095507eff51d79c265',
-  privacy: '2d92537eb996c9193a72948702b845171b523c1a022acdd8b49696f61b2f31af',
+  // Privacy text updated Dec 13, 2026 for Google Tag Manager / Google Analytics and the cookie banner.
+  privacy: '9cc5d0bad5b97aed8108567bbcdfb63a4cd0a70cbfd18355c0f002d43c1ceac3',
 };
 const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
 const CAPTION = 'Product previews with sample data. Names, places and numbers are made up.';
+
+// Cookie consent loader (consent.js). Google Tag Manager (GTM-TDPMSK5F) loads only after the visitor accepts.
+const CONSENT_TAG = '    <script src="/consent.js" defer></script>\n';
+const CONSENT_BUTTON =
+  '          <button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>\n';
+function withoutConsent(html) {
+  return html.split(CONSENT_TAG).join('').split(CONSENT_BUTTON).join('');
+}
+function assertConsentOnce(html, label) {
+  assert.equal(html.split(CONSENT_TAG).length - 1, 1, label + ': consent loader exactly once');
+  assert.ok(
+    html.startsWith('<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n' + CONSENT_TAG),
+    label + ': consent loader right after the charset meta',
+  );
+  assert.ok(!/googletagmanager\.com/.test(html), label + ': no GTM script in the page itself');
+}
 
 const file = (slug) => path.join(ROOT, slug, 'index.html');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -172,8 +189,9 @@ test('contact: booking link, form fields, honeypot, Turnstile, no secrets', () =
   assert.match(html, /<noscript>[\s\S]*support@ammoniteintelligence\.com/);
   assert.ok(html.includes('maxlength="2000"'));
   assert.ok(!/secret|api[_-]?key|AKIA/i.test(html + read(path.join(ROOT, 'contact.js'))), 'no secrets');
-  const scripts = [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  const scripts = [...withoutConsent(html).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
   assert.equal(scripts.length, 3, 'JSON-LD, Turnstile, contact.js');
+  assertConsentOnce(html, 'contact');
 });
 
 test('contact.js has every message from the copy doc and posts JSON', () => {
@@ -192,12 +210,13 @@ test('contact.js has every message from the copy doc and posts JSON', () => {
   new Function(js); // parses
 });
 
-test('the other pages load no scripts except JSON-LD', () => {
+test('the other pages load no scripts except JSON-LD and the consent loader', () => {
   for (const s of ['product', 'pricing', 'about']) {
-    const scripts = [...pages[s].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+    const scripts = [...withoutConsent(pages[s]).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
     assert.deepEqual(scripts, ['<script type="application/ld+json">'], s);
+    assertConsentOnce(pages[s], s);
   }
-  const homeScripts = [...pages[''].matchAll(/<script[^>]*>/g)].map((m) => m[0]);
+  const homeScripts = [...withoutConsent(pages['']).matchAll(/<script[^>]*>/g)].map((m) => m[0]);
   assert.deepEqual(homeScripts, [
     '<script type="application/ld+json">',
     '<script src="/home-map.js">',
@@ -217,7 +236,8 @@ test('sitemap lists the five pages plus terms and privacy; llms.txt lists them t
 
 test('terms and privacy stay the published pages', () => {
   for (const s of LEGAL) {
-    const bytes = fs.readFileSync(file(s));
+    // The consent loader script and the footer Cookie settings button are the only allowed additions to the legal pages.
+    const bytes = Buffer.from(withoutConsent(fs.readFileSync(file(s), 'utf8')), 'utf8');
     const actual = crypto.createHash('sha256').update(bytes).digest('hex');
     assert.equal(actual, LEGAL_SHA256[s], s + ' must stay the page merged from main');
   }
@@ -226,7 +246,7 @@ test('terms and privacy stay the published pages', () => {
   assert.match(terms, /governed by the laws of the State of Delaware/);
   const privacy = read(file('privacy'));
   assert.match(privacy, /Effective date:<\/strong> December 8, 2026/);
-  assert.match(privacy, /Last updated:<\/strong> December 8, 2026/);
+  assert.match(privacy, /Last updated:<\/strong> December 13, 2026/);
 });
 
 test('internal links and anchors resolve', () => {
@@ -249,4 +269,51 @@ test('internal links and anchors resolve', () => {
     }
     for (const m of pages[s].matchAll(/src="(\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(ROOT, m[1])), m[1]);
   }
+});
+
+test('every shipped page includes the consent loader exactly once and no direct GTM script', () => {
+  const all = [...SLUGS.map(file), path.join(ROOT, '404.html'), ...LEGAL.map(file)];
+  assert.equal(all.length, 8);
+  for (const p of all) assertConsentOnce(read(p), path.relative(ROOT, p));
+});
+
+test('every page with a footer has the Cookie settings button', () => {
+  for (const p of [...SLUGS.map(file), ...LEGAL.map(file)]) {
+    assert.equal(read(p).split(CONSENT_BUTTON).length - 1, 1, path.relative(ROOT, p));
+  }
+});
+
+test('consent.js gates Google Tag Manager behind Accept and stores the choice in localStorage', () => {
+  const js = read(path.join(ROOT, 'consent.js'));
+  assert.ok(js.includes("'rh_consent'"));
+  assert.ok(js.includes("localStorage"));
+  assert.ok(js.includes("s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TDPMSK5F';"));
+  assert.ok(js.includes("gtag('js', new Date());"));
+  assert.equal((js.match(/googletagmanager\.com/g) || []).length, 1, 'one GTM url');
+  // loadTag is only called after an accepted choice or the Accept click
+  const calls = [...js.matchAll(/loadTag\(\)/g)].length;
+  assert.equal(calls, 3, 'definition plus two guarded calls');
+  assert.match(js, /if \(choice === 'accepted'\) loadTag\(\);/);
+  assert.match(js, /function accept\(\) \{[\s\S]*?loadTag\(\);/);
+  assert.match(js, /'We use Google Analytics to understand how people use this site\. It sets cookies only if you accept\. '/);
+  assert.match(js, /button\('Accept', accept\)/);
+  assert.match(js, /button\('Decline', decline\)/);
+  assert.ok(!/—/.test(js));
+  new Function(js);
+});
+
+test('privacy page describes the consent banner and has no placeholders', () => {
+  const html = read(file('privacy'));
+  const text = visibleText(html);
+  assert.ok(!/\[|\]/.test(text), 'no bracketed placeholders');
+  assert.ok(!/COUNSEL|DATE ON APPROVAL/.test(html));
+  assert.ok(text.includes('We do not use advertising cookies.'));
+  assert.ok(text.includes('Google Tag Manager does not load until you click Accept on the cookie banner.'));
+  assert.ok(text.includes('rh_consent'));
+  assert.ok(text.includes('Google Signals and ads personalization are turned off'));
+  assert.ok(text.includes('keeps event-level data for 2 months'));
+  assert.ok(html.includes('href="https://policies.google.com/technologies/partner-sites"'));
+  assert.ok(html.includes('href="https://tools.google.com/dlpage/gaoptout"'));
+  assert.ok(html.includes('data-consent-open'));
+  assert.ok(!text.includes('—'));
 });
