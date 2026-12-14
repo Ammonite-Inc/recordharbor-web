@@ -14,7 +14,7 @@ const LEGAL = ['terms', 'privacy'];
 const LEGAL_SHA256 = {
   terms: '3277c38b5b3211b2e137a8e870cd00a35b28344e9dc38d095507eff51d79c265',
   // Privacy text updated Dec 13, 2026 for Google Tag Manager / Google Analytics and the cookie banner.
-  privacy: '9cc5d0bad5b97aed8108567bbcdfb63a4cd0a70cbfd18355c0f002d43c1ceac3',
+  privacy: 'b9c24d414365975cefc951f8682a38d4e25dee877abd983083ddf63a72251d37',
 };
 const BOOKING = 'https://calendar.app.google/Xuroctwc4dwtrzGy5';
 const ADDRESS = '8498 Highland Drive, Kewaskum, Wisconsin 53040';
@@ -22,10 +22,13 @@ const CAPTION = 'Product previews with sample data. Names, places and numbers ar
 
 // Cookie consent loader (consent.js). Google Tag Manager (GTM-TDPMSK5F) loads only after the visitor accepts.
 const CONSENT_TAG = '    <script src="/consent.js" defer></script>\n';
+// Cloudflare Web Analytics beacon (cookieless, loads on every visit, not tied to the cookie choice).
+const CF_BEACON_TAG =
+  '    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ab858e48eb6949c1be944339c1a25e55"}\'></script>\n';
 const CONSENT_BUTTON =
   '          <button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>\n';
 function withoutConsent(html) {
-  return html.split(CONSENT_TAG).join('').split(CONSENT_BUTTON).join('');
+  return html.split(CONSENT_TAG).join('').split(CONSENT_BUTTON).join('').split(CF_BEACON_TAG).join('');
 }
 function assertConsentOnce(html, label) {
   assert.equal(html.split(CONSENT_TAG).length - 1, 1, label + ': consent loader exactly once');
@@ -246,7 +249,7 @@ test('terms and privacy stay the published pages', () => {
   assert.match(terms, /governed by the laws of the State of Delaware/);
   const privacy = read(file('privacy'));
   assert.match(privacy, /Effective date:<\/strong> December 8, 2026/);
-  assert.match(privacy, /Last updated:<\/strong> December 13, 2026/);
+  assert.match(privacy, /Last updated:<\/strong> December 14, 2026/);
 });
 
 test('internal links and anchors resolve', () => {
@@ -316,4 +319,14 @@ test('privacy page describes the consent banner and has no placeholders', () => 
   assert.ok(html.includes('href="https://tools.google.com/dlpage/gaoptout"'));
   assert.ok(html.includes('data-consent-open'));
   assert.ok(!text.includes('—'));
+});
+
+test('every shipped page loads the Cloudflare Web Analytics beacon exactly once, right after the consent loader', () => {
+  const files = [...SLUGS, ...LEGAL].map(file).concat([path.join(ROOT, '404.html')]);
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8');
+    assert.equal(html.split(CF_BEACON_TAG).length - 1, 1, f + ': beacon once');
+    assert.equal(html.split('cloudflareinsights.com').length - 1, 1, f + ': no other Cloudflare script');
+    assert.ok(html.includes(CONSENT_TAG + CF_BEACON_TAG), f + ': beacon directly below the consent loader');
+  }
 });
